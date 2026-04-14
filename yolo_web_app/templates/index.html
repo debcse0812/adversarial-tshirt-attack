@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>YOLO Detection Dashboard</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<h2>YOLO26 Adv-T-Shirt Surveillance - Object Detection Trained Model</h2>
+
+<div class="container">
+
+<input type="file" id="fileInput">
+
+<button onclick="uploadFile()">Run Detection</button>
+
+<br><br>
+
+<img id="outputImage" width="500">
+
+<h3>Predictions</h3>
+
+<pre id="jsonOutput"></pre>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

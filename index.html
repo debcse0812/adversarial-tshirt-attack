@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Webcam Viewer</title>
+  <style>
+    body { margin: 0; font-family: system-ui, Arial, sans-serif; background: #0b1220; color: #e8ecf1; }
+    header { padding: 16px 20px; font-size: 18px; font-weight: 600; }
+    .wrap { display: grid; place-items: center; height: calc(100vh - 60px); padding: 12px; }
+    .panel { background: #121a2b; border-radius: 16px; padding: 16px; box-shadow: 0 8px 32px rgba(0,0,0,0.35); }
+    video, canvas { max-width: 90vw; max-height: 70vh; border-radius: 12px; background: #000; }
+    .controls { margin-top: 12px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    button { background: #2b74d7; color: white; border: none; padding: 10px 14px; border-radius: 10px; cursor: pointer; font-weight: 600; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    select, input[type="range"] { background: #0f1626; color: #e8ecf1; border: 1px solid #26324a; border-radius: 8px; padding: 8px; }
+    .hint { color: #9fb4d9; font-size: 12px; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <header>Webcam (Browser)</header>
+  <div class="wrap">
+    <div class="panel">
+      <video id="video" playsinline autoplay></video>
+      <div class="controls">
+        <button id="startBtn">Start Camera</button>
+        <button id="stopBtn" disabled>Stop</button>
+        <label>
+          Camera:
+          <select id="deviceSelect"></select>
+        </label>
+        <label>
+          Resolution:
+          <select id="resSelect">
+            <option value="640x480">640×480</option>
+            <option value="1280x720" selected>1280×720</option>
+            <option value="1920x1080">1920×1080</option>
+          </select>
+        </label>
+        <label>
+          FPS:
+          <input id="fpsRange" type="range" min="15" max="60" value="30" />
+          <span id="fpsLabel">30</span>
+        </label>
+      </div>
+      <div class="hint">
+        Tip: Browsers only allow camera on HTTPS or <code>http://localhost</code>. Use a local server (see below).
+      </div>
+    </div>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>

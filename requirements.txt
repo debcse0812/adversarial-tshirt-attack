@@ -1,0 +1,12 @@
+opencv-python
+matplotlib
+pillow
+scipy
+scikit-image
+scikit-learn
+opencv-contrib-python
+ultralytics
+tensorflow
+flask
+adversarial-robustness-toolbox
+torch
